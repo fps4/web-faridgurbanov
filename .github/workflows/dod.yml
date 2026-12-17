@@ -34,7 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # full history so the scan sees every commit on the ref
       - name: gitleaks
@@ -50,9 +50,9 @@ jobs:
       run:
         working-directory: .
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
           cache: npm
@@ -86,9 +86,9 @@ jobs:
     # image` scan of the built tag (cf. ../maestro dod.yml) to catch pinned transitives this fs scan can't.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: cache the trivy vuln DB # warm-start so a registry blip/rate-limit doesn't flake the gate
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .cache/trivy
           key: trivy-db
